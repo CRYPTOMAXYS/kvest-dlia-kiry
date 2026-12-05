@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#210f26">
+<meta name="robots" content="noindex">
+<title>Пів року з тобою ♡</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --cream: #fff3e7;
+    --rose: #ffaccd;
+    --peach: #ffbf8f;
+    --muted: #e5c4db;
+    --wine: #381337;
+    --serif: Georgia, "Times New Roman", serif;
+    font: 16px/1.6 system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    color: var(--cream);
+    background:
+      radial-gradient(ellipse at 86% 16%, #721b54 0%, transparent 42%),
+      radial-gradient(ellipse at 0% 57%, #481939 0%, transparent 52%),
+      #210f26;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .3;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, #130715 3px 4px);
+  }
+  button, input { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button, .gift-link { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #ffc696; outline-offset: 5px; }
+  :focus[tabindex="-1"] { outline: none; }
+  h1, h2, p, figure, blockquote { margin: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: normal; text-wrap: balance; }
+  .wrap { position: relative; width: min(460px, calc(100% - 32px)); margin-inline: auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    border-bottom: 1px solid #f3a9d838;
+  }
+  .brand { display: flex; align-items: center; gap: .6rem; font: clamp(1.02rem, 3.8vw, 1.32rem) var(--serif); }
+  .brand-heart { color: var(--rose); font-size: 1.52rem; line-height: 1; }
+  .gift-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--cream);
+    font-size: .9rem;
+    text-decoration: none;
+    border: 1px solid #f3a9d855;
+    border-radius: 100px;
+    padding: .5rem .7rem;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .gift-link:hover { background: #ffacd51b; }
+  .lock-icon {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 9px;
+    margin-top: 4px;
+    border-radius: 2px;
+    background: currentColor;
+    color: var(--peach);
+    flex: none;
+  }
+  .lock-icon::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 2px;
+    width: 8px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    border-radius: 5px 5px 0 0;
+  }
+  .opening {
+    display: grid;
+    gap: 32px;
+    padding: 27px 0 42px;
+  }
+  .opening h1 {
+    font-size: clamp(2.2rem, 9.5vw, 3.65rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin: 0 0 17px;
+  }
+  .opening h1 em { color: var(--rose); font-weight: normal; }
+  .intro p + p { margin-top: 12px; }
+  .intro p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+  .guard {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    isolation: isolate;
+    margin-inline: auto;
+    max-width: 375px;
+    width: 100%;
+  }
+  .guard::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5%;
+    left: 7%;
+    width: 88%;
+    height: 71%;
+    border: 1px solid #ffbd9963;
+    background: #a9357166;
+    border-radius: 45% 45% 8px 8px;
+    transform: rotate(12deg);
+  }
+  .portrait {
+    position: relative;
+    width: min(70%, 215px);
+    background: #ffd2e7;
+    padding: 8px 8px 24px;
+    color: var(--wine);
+    border-radius: 4px;
+    transform: rotate(-6deg);
+    box-shadow: 0 18px 48px #170817b0;
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -8px;
+    left: 36%;
+    width: 31%;
+    height: 18px;
+    background: repeating-linear-gradient(110deg, #f8cc93cd 0 4px, #ffd8a4d6 4px 8px);
+    transform: rotate(5deg);
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    object-position: center 33%;
+    border-radius: 2px;
+  }
+  .portrait figcaption {
+    position: absolute;
+    right: 12px;
+    bottom: 1px;
+    color: #962557;
+    font: italic 1rem var(--serif);
+  }
+  .guard blockquote {
+    position: relative;
+    z-index: 1;
+    margin-top: -1px;
+    padding: 14px 16px;
+    width: min(100%, 300px);
+    border: 1px solid #f6a8d967;
+    border-radius: 15px 15px 15px 4px;
+    background: #351638;
+    box-shadow: 0 12px 30px #17081740;
+    text-align: center;
+    text-wrap: pretty;
+    line-height: 1.43;
+  }
+  .guard blockquote strong { color: var(--rose); font-weight: 650; }
+  .primary {
+    border: 0;
+    border-radius: 9px;
+    min-height: 52px;
+    padding: .62rem 1.25rem;
+    color: #321029;
+    background: linear-gradient(110deg, #ffbad8, #ff96bf 58%, #ffc497);
+    font-weight: 750;
+    box-shadow: 0 5px 0 #9e3a73, 0 8px 26px #e350a241;
+    transition: transform .18s, filter .18s;
+  }
+  .primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .primary:active { transform: translateY(3px); }
+  .guard .primary { width: min(100%, 336px); margin-top: 16px; }
+  .briefing {
+    border: 1px solid #f3a9d855;
+    border-radius: 18px;
+    margin: 0 auto 26px;
+    background: #361737;
+    padding: clamp(16px, 5vw, 24px);
+  }
+  .briefing h2 { font-size: clamp(1.95rem, 7vw, 2.45rem); margin: 4px 0 8px; line-height: 1.05; }
+  .briefing p { color: var(--muted); }
+  .briefing .stage-label { color: var(--peach); font-size: .9rem; }
+  .quiet {
+    background: transparent;
+    border: 0;
+    color: var(--rose);
+    min-height: 44px;
+    padding: 0;
+    margin-top: 5px;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+  }
+  .gift {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 13px;
+    padding: clamp(16px, 5vw, 26px);
+    margin-bottom: 32px;
+    scroll-margin-top: 16px;
+    border: 1px solid #f3a9d850;
+    border-radius: 23px;
+    background: radial-gradient(ellipse at 16% 28%, #613151 0%, transparent 53%), #321635;
+    box-shadow: 0 20px 65px #14081755;
+  }
+  .box-art {
+    position: relative;
+    justify-self: center;
+    width: min(38%, 137px);
+    aspect-ratio: 1.23;
+    margin: 6px auto 0;
+    filter: drop-shadow(0 13px 15px #1e092b9c);
+  }
+  .gift-base, .gift-lid {
+    display: block;
+    position: absolute;
+    background: linear-gradient(90deg, transparent 43%, #f3b081 43%, #ffdb9a 56%, transparent 56%), linear-gradient(135deg, #f680bf, #b63277 62%, #7a286d);
+  }
+  .gift-base { top: 33%; bottom: 4%; inset-inline: 5%; border-radius: 4px 4px 13px 13px; }
+  .gift-lid { top: 26%; height: 17%; inset-inline: 0; border-radius: 5px; box-shadow: 0 5px 8px #2c0e3377; }
+  .bow::after, .bow::before {
+    content: "";
+    position: absolute;
+    bottom: 72%;
+    width: 30%;
+    height: 23%;
+    border: 6px solid #ffca8e;
+    box-shadow: inset 0 0 6px #9f503ea0;
+    border-radius: 55% 60% 7% 60%;
+  }
+  .bow::before { right: 50%; transform: rotate(20deg); }
+  .bow::after { left: 50%; transform: scaleX(-1) rotate(20deg); }
+  .gift h2 { font-size: clamp(1.95rem, 8vw, 2.8rem); line-height: 1.02; letter-spacing: -.04em; margin-bottom: 10px; }
+  .gift p { color: var(--muted); }
+  .gift .lock-count { display: flex; align-items: center; gap: .55rem; margin-bottom: 9px; color: var(--peach); font-size: .9rem; }
+  .code-form { margin-top: 16px; }
+  .code-label { display: block; position: relative; width: 100%; border-radius: 7px; cursor: text; }
+  .code-label:focus-within { outline: 2px solid #ffbce1; outline-offset: 4px; }
+  .code-label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: text;
+  }
+  .slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, 1.5vw, 7px); }
+  .slots span {
+    display: grid;
+    place-items: center;
+    min-height: 50px;
+    color: var(--rose);
+    border: 1px solid #efabd567;
+    border-radius: 7px;
+    background: #210f29;
+    font-size: 1.24rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .code-form button {
+    margin-top: 12px;
+    padding: .48rem .93rem;
+    width: 100%;
+    min-height: 48px;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid #efaed684;
+    border-radius: 8px;
+  }
+  .code-form button:hover { background: #ffe3f327; }
+  .gift .feedback { margin-top: .55rem; color: var(--rose); }
+  .feedback:empty { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  }
+  .game {
+    padding: clamp(14px, 5vw, 24px);
+    min-width: 0;
+    scroll-margin-top: 12px;
+  }
+  .game-header { margin-bottom: 16px; }
+  .game-progress { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .game-progress progress { flex: 1; min-width: 50px; height: 8px; accent-color: var(--rose); }
+  .game-progress span { color: var(--peach); font-size: .9rem; }
+  .game h2 { margin: 0 0 8px; }
+  .game-instruction { margin-bottom: 15px; }
+  .game-feedback { color: var(--peach) !important; min-height: 1.55em; margin: 8px 0; }
+  .game-actions { display: grid; gap: 8px; margin-top: 12px; }
+  .game-actions button { min-height: 48px; }
+  .game .secondary, .token, .choice, .number, .chain-slot, .sudoku-cell {
+    border: 1px solid #f4a8d575;
+    border-radius: 9px;
+    background: #2a1430;
+    color: var(--cream);
+  }
+  .game .secondary { min-height: 48px; padding: 8px 12px; }
+  .token, .choice, .number, .chain-slot, .sudoku-cell { padding: 6px; }
+  .token, .chain-slot, .choice, .number { min-height: 48px; }
+  .token:active, .chain-slot:active, .choice:active, .number:active, .game .secondary:active { background: #60304d; }
+  .token[aria-pressed="true"], .sudoku-cell[aria-pressed="true"] {
+    border-color: var(--peach);
+    box-shadow: inset 0 0 0 1px var(--peach);
+    background-color: #65314e;
+  }
+  .token.matched, .chain-slot.matched {
+    color: #ffe6bf;
+    border-color: #ffd1a0;
+    background: #583048;
+    opacity: 1;
+  }
+  .token.matched::before, .chain-slot.matched::before { content: "✓ "; }
+  .draggable { touch-action: none; user-select: none; cursor: grab; }
+  .drag-ghost {
+    pointer-events: none;
+    z-index: 20;
+    position: fixed;
+    max-width: min(185px, 56vw);
+    padding: 7px 10px;
+    transform: translate(-50%, calc(-100% - 12px));
+    border: 1px solid var(--peach);
+    border-radius: 9px;
+    background: #61304f;
+    color: var(--cream);
+    font-size: .87rem;
+  }
+  .ticket {
+    padding: 8px 13px;
+    margin-bottom: 12px;
+    border: 1px dashed #ffe0aa;
+    border-radius: 8px;
+    color: #381b2b;
+    background: linear-gradient(110deg, #ffd8a9, #ffaed0);
+    font-size: .875rem;
+  }
+  .ticket strong { display: block; font: 1.3rem var(--serif); }
+  .match-board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(17px, 6vw, 30px); }
+  .match-board.puzzle { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .match-column { display: grid; align-content: start; gap: 7px; }
+  .match-board .token {
+    width: 100%;
+    padding: 7px;
+    font-size: .875rem;
+    line-height: 1.33;
+    overflow-wrap: anywhere;
+  }
+  .match-board.puzzle .puzzle-piece { padding-inline: 9px; border-style: dashed; box-shadow: inset 0 0 0 2px #c760a326; }
+  .match-board.puzzle .puzzle-target.matched { background: #583048; border-color: var(--peach); }
+  .match-board .paris { display: grid; place-items: center; }
+  .tower {
+    display: block;
+    width: 16px;
+    height: 20px;
+    margin-bottom: 1px;
+    background: var(--peach);
+    clip-path: polygon(47% 0, 53% 0, 59% 48%, 68% 64%, 81% 83%, 96% 100%, 70% 100%, 57% 77%, 43% 77%, 30% 100%, 4% 100%, 19% 83%, 32% 64%, 41% 48%);
+  }
+  .match-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .match-wires line { stroke: var(--peach); stroke-width: 2; stroke-linecap: round; }
+  .match-wires .draft { stroke: var(--rose); stroke-dasharray: 4 3; }
+  .chain-track, .chain-pool, .choices, .keypad { display: grid; gap: 7px; }
+  .chain-track { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 12px; }
+  .chain-slot { position: relative; font-size: .86rem; overflow-wrap: anywhere; }
+  .chain-slot:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 1px);
+    width: 7px;
+    border-top: 2px solid #ffd1a0;
+  }
+  .chain-pool { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain-pool .token { font-size: .9rem; overflow-wrap: anywhere; }
+  .token:disabled, .chain-slot:disabled { cursor: default; }
+  .chain-pool .token:disabled { opacity: .63; }
+  .sudoku { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 301px; margin: 0 auto; }
+  .sudoku-cell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: 46px;
+    padding: 0;
+    font-size: 1.3rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .sudoku-cell:nth-child(4n+2) { border-right: 3px solid #ffbc89; }
+  .sudoku-cell:nth-child(n+5):nth-child(-n+8) { border-bottom: 3px solid #ffbc89; }
+  .sudoku-cell.given { color: #ffcfad; background: #4a2b46; }
+  .sudoku-cell.conflict { border-color: #ff929a; background: #5e243e; }
+  .sudoku-cell.revealed { color: #2a1030; background: #ffc7a6; animation: flip .28s ease both; animation-delay: var(--reveal-delay); }
+  @keyframes flip { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+  .keypad { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 10px auto 0; max-width: 301px; }
+  .cipher-result, .sparring { margin-top: 11px; font: 700 clamp(1.25rem, 6vw, 1.8rem) var(--serif); color: var(--peach) !important; }
+  .pick-answer { text-align: left; padding-inline: 12px; }
+  .game-ending { border-top: 1px solid #f4a8d553; margin-top: 12px; padding-top: 10px; }
+  .game-ending:empty { display: none; }
+  .game-ending p + p { margin-top: 7px; }
+  .game-ending p { color: var(--cream); }
+  .game video { width: 100%; border-radius: 8px; margin-top: 12px; }
+  .family-form { display: grid; gap: 9px; }
+  .family-form textarea {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+    font: inherit;
+    color: var(--cream);
+    background: #2a1430;
+    border: 1px solid #f4a8d575;
+    border-radius: 9px;
+    padding: 10px;
+  }
+  .family-form .primary { margin-bottom: 5px; }
+  .family-cross { color: #ff858e !important; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) {
+    .sudoku-cell.revealed { animation: none; }
+  }
+  .code-ledger {
+    display: grid;
+    gap: 5px;
+    color: var(--peach);
+    font-size: .88rem;
+  }
+  .code-ledger--game {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 3;
+    margin: -4px 0 14px;
+    padding: 8px;
+    border: 1px solid #efabd549;
+    border-radius: 9px;
+    background: #351638;
+    box-shadow: 0 5px 13px #200e2a66;
+  }
+  .code-ledger--gift { margin: 0 0 12px; }
+  .collected-digits {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .collected-digits span {
+    display: grid;
+    place-items: center;
+    min-height: 31px;
+    background: #27112c;
+    color: var(--muted);
+    border: 1px dashed #efabd557;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .collected-digits .found {
+    background: #58304d;
+    border: 1px solid #ffc89b;
+    color: #ffe2bb;
+    font-weight: 750;
+  }
+  .kira-scene {
+    margin-top: 12px;
+    padding: 12px;
+    scroll-margin-top: calc(94px + env(safe-area-inset-top, 0px));
+    border: 1px solid #efabd58a;
+    border-radius: 14px 14px 14px 4px;
+    background: linear-gradient(150deg, #552146, #2d172e);
+  }
+  .kira-scene h3 {
+    margin: 0 0 3px;
+    color: var(--rose);
+    font: italic 1.13rem var(--serif);
+  }
+  .kira-scene p { line-height: 1.48; }
+  .kira-scene .scene-photo {
+    display: block;
+    width: min(100%, 190px);
+    height: auto;
+    aspect-ratio: 1 / 1.06;
+    object-fit: cover;
+    object-position: center 36%;
+    margin: 7px auto 12px;
+    border: 5px solid #ffd2e7;
+    border-radius: 5px;
+  }
+  .digit-reveal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+    font-size: .86rem;
+    color: var(--peach);
+  }
+  .digit-reveal strong {
+    min-width: 34px;
+    padding: 0 .45rem;
+    border: 1px solid #ffe2aa;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ffdbab, #ffa7cd);
+    color: #3b1431;
+    text-align: center;
+    font: 700 1.35rem/1.5 system-ui, sans-serif;
+    animation: arrive .25s ease both;
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(3px) scale(.93); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .digit-reveal strong { animation: none; }
+  }
+  .gift.is-open {
+    background: radial-gradient(ellipse at 50% 0%, #70344f, transparent 64%), #321635;
+    border-color: #ffcb9c9e;
+  }
+  .gift.is-open .gift-lid {
+    transform: translate(-10%, -102%) rotate(-12deg);
+    transition: transform .42s cubic-bezier(.2, .75, .3, 1);
+  }
+  .gift.is-open .bow {
+    position: absolute;
+    inset: 0;
+    transform: translate(-8%, -19%) rotate(-12deg);
+    transition: transform .42s cubic-bezier(.2, .75, .3, 1);
+  }
+  .gift.is-open .lock-icon::before { transform: translateX(4px) rotate(29deg); }
+  .gift-reveal {
+    margin-top: 15px;
+    animation: unfold-ticket .38s ease-out both;
+  }
+  .gift-reveal h3 {
+    margin: 0 0 8px;
+    color: var(--cream);
+    font: normal clamp(1.7rem, 7vw, 2.45rem)/1.07 var(--serif);
+  }
+  .film-ticket {
+    margin-top: 14px;
+    padding: 14px 12px;
+    border: 1px dashed #ce6a92;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffe2b7, #ffd1de);
+    text-align: center;
+  }
+  .film-ticket .film-name { color: #61203f; font: 500 1.15rem/1.3 var(--serif); }
+  .film-ticket time {
+    display: block;
+    margin-top: 3px;
+    color: #3b1533;
+    font: 750 clamp(2.35rem, 12vw, 3.5rem)/1.05 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.055em;
+  }
+  .film-link {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    margin: 14px 0 4px;
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+  @keyframes unfold-ticket {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gift-reveal { animation: none; }
+    .gift.is-open .gift-lid, .gift.is-open .bow { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <p class="brand"><span class="brand-heart" aria-hidden="true">♡</span> Пів року з тобою</p>
+  <a class="gift-link" href="#gift"><span class="lock-icon" aria-hidden="true"></span> До подарунка</a>
+</header>
+<main class="wrap">
+  <section class="opening" aria-labelledby="headline">
+    <div class="intro">
+      <h1 id="headline">Якщо ти це читаєш, <em>першу підказку ти вже знайшла.</em></h1>
+      <p>Кіро, дякую тобі за ці пів року. З тобою навіть звичайна прогулянка може стати спогадом, який я потім прокручую в голові й усміхаюся.</p>
+      <p>Я сховав тут кілька підказок про нас. Пройдися ними, і в кінці на тебе чекатиме дещо, що я вибрав спеціально для тебе.</p>
+    </div>
+    <div class="guard">
+      <figure class="portrait">
+        <img src="assets/kira-angry.jpg" width="1152" height="1536" alt="Кіра дивиться з-під лоба просто в камеру">
+        <figcaption>Зла Кіра</figcaption>
+      </figure>
+      <blockquote>
+        Так, подарунок є. Так, я знаю код.<br><strong>Ні, я тобі його просто так не скажу.</strong>
+      </blockquote>
+      <button class="primary" id="start" type="button" aria-controls="briefing" aria-expanded="false">Пройти випробування</button>
+    </div>
+  </section>
+
+  <section class="briefing game" id="briefing" aria-labelledby="game-title" hidden>
+    <div class="game-header">
+      <div class="game-progress">
+        <progress id="game-progress" max="6" value="0" aria-label="Пройдені випробування"></progress>
+        <span id="level-number"></span>
+      </div>
+      <h2 id="game-title" tabindex="-1"></h2>
+      <p class="game-instruction" id="game-instruction"></p>
+    </div>
+    <div class="code-ledger code-ledger--game" role="img" aria-label="Зібрані цифри"><span aria-hidden="true">Зібрані цифри</span><div class="collected-digits" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div></div>
+    <div id="game-board"></div>
+    <p class="game-feedback" id="game-feedback" role="status"></p>
+    <div class="game-ending" id="game-ending"></div>
+    <div class="game-actions" id="game-actions"></div>
+  </section>
+
+  <section class="gift" id="gift" aria-labelledby="gift-title">
+    <div class="box-art" aria-hidden="true">
+      <span class="bow"></span><span class="gift-base"></span><span class="gift-lid"></span>
+    </div>
+    <div>
+      <p class="lock-count"><span class="lock-icon" aria-hidden="true"></span> <span id="gift-count">Зібрано 0 із 6 цифр</span></p>
+      <h2 id="gift-title" tabindex="-1">Таємний подарунок</h2>
+      <p id="gift-hint">Збери код у випробуваннях і відкрий коробку.</p>
+      <div class="code-ledger code-ledger--gift" role="img" aria-label="Зібрані цифри"><span aria-hidden="true">Зібрані цифри</span><div class="collected-digits" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div></div>
+      <form class="code-form" id="code-form" novalidate>
+        <label class="code-label">
+          <span class="slots" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></span>
+          <input type="text" id="code" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-label="Шестизначний код подарунка" aria-describedby="gift-hint">
+        </label>
+        <button type="submit">Відкрити подарунок</button>
+        <p class="feedback" id="lock-feedback" role="status"></p>
+      </form>
+      <div class="gift-reveal" id="gift-reveal" hidden>
+        <h3 id="reveal-title" tabindex="-1">Кіро, ти відкрила подарунок! ♡</h3>
+        <p>Увімкни мультфільм і перемотай до цього моменту. Там на тебе чекає остання підказка.</p>
+        <div class="film-ticket">
+          <p class="film-name">Зоотрополіс 2</p>
+          <time datetime="PT1H23M15S">1:23:15</time>
+        </div>
+        <a class="primary film-link" href="https://uakino.best/cartoon/features/page,1,2,32432-zootropolis-2.html" target="_blank" rel="noopener noreferrer">Відкрити «Зоотрополіс 2»</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const start = document.querySelector("#start");
+  const briefing = document.querySelector("#briefing");
+  const title = document.querySelector("#game-title");
+  const instruction = document.querySelector("#game-instruction");
+  const board = document.querySelector("#game-board");
+  const gameFeedback = document.querySelector("#game-feedback");
+  const ending = document.querySelector("#game-ending");
+  const actions = document.querySelector("#game-actions");
+  const progress = document.querySelector("#game-progress");
+  const levelNumber = document.querySelector("#level-number");
+  const gift = document.querySelector("#gift");
+  const giftTitle = document.querySelector("#gift-title");
+  const form = document.querySelector("#code-form");
+  const code = document.querySelector("#code");
+  const slots = document.querySelectorAll(".slots span");
+  const lockFeedback = document.querySelector("#lock-feedback");
+  const codeLedgers = document.querySelectorAll(".code-ledger");
+  const giftCount = document.querySelector("#gift-count");
+  const giftHint = document.querySelector("#gift-hint");
+  const giftLedger = gift.querySelector(".code-ledger--gift");
+  const giftReveal = document.querySelector("#gift-reveal");
+  const revealTitle = document.querySelector("#reveal-title");
+  // Replace this preview combination with the final code as a six-character string.
+  const giftCode = "072634";
+  const digitTotals = [0, 0, 1, 2, 3, 4, 6];
+  const scenes = [
+    {
+      name: "Зла Кіра",
+      line: "Географію знаєш. А код я тобі поки не скажу."
+    },
+    {
+      name: "Зла Кіра",
+      line: "Ладно. За БабіДжон можу сказати першу цифру."
+    },
+    {
+      name: "Кіра вже веселіша",
+      line: "Поки ти розв’язувала судоку, зла Кіра вирішила трохи підбухнути. Здається, тепер її легше розвести на код.",
+      photo: "assets/kira-wink.jpg",
+      alt: "Кіра підморгує з пляшкою в руках"
+    },
+    {
+      name: "Кіра вже майже добра",
+      line: "Сьогодні ні, кажеш? Ладно. Ось тобі ще одна."
+    },
+    {
+      name: "Кіра подобрішала",
+      line: "Після історії про шаурму я вже не можу на тебе злитися. Тримай іще одну цифру."
+    },
+    {
+      name: "Добра Кіра",
+      line: "Добре, сьогодні я добра. Тільки сьогодні. Ось останні дві цифри. Тепер можеш іти до подарунка. ♡",
+      photo: "assets/kira-smile.jpg",
+      alt: "Кіра усміхається в камеру"
+    }
+  ];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Set a video URL once the sparring clip is available.
+  const sparringVideo = "";
+
+  const geography = {
+    prompts: [
+      "У яку країну я хочу полетіти?",
+      "Планували відпочинок в Іспанії, а прокинулись…",
+      "Колись було сказано: «Хай се може Бог простить тебе». І ти…"
+    ],
+    answers: ["В Афінах", "Париж", "Помолилась у Ватикані", "Будапешт"],
+    matches: [3, 0, 2]
+  };
+  const glossary = {
+    prompts: ["БабіДжон", "Енгрі бьорд", "Мамо, мамо, рятуй мене!"],
+    answers: [
+      "Кірі стало страшно. Потрібна допомога. І, можливо, треба прати труси.",
+      "Стоп-слово для примирення",
+      "Зла Кіра"
+    ],
+    matches: [1, 2, 0]
+  };
+  const chainWords = ["Coca-Cola", "Шаурма", "Варшава", "Любов", "Brawl Stars", "Макдональдс", "KFC"];
+  const chainSolution = ["Любов", "Шаурма", "Макдональдс"];
+  const chainMemory = [
+    "Кіро, я досі пам’ятаю, як ішов із тренування втомлений і голодний, а ти купила мені шаурму й водичку. Мені тоді було так приємно, що ти про мене подбала.",
+    "А іншим разом ти приїхала до мене, я приніс нам поїсти, і ми просто повечеряли разом. Я люблю згадувати такі моменти. З тобою навіть звичайна вечеря стає чимось, що хочеться пам’ятати. ♡"
+  ];
+
+  const levels = [
+    {
+      title: "Перевіримо географію",
+      prompt: "Проведи лінію від кожної фрази до її продовження. Одна відповідь зайва.",
+      play: () => matching(geography, true)
+    },
+    {
+      title: "Словничок, який розуміємо тільки ми",
+      prompt: "Перетягни кожен шматочок пазла до фрази, якій він пасує.",
+      play: () => matching(glossary, false)
+    },
+    {
+      title: "Зашифроване послання",
+      prompt: "Кіро, у цьому судоку я сховав прохання. У кожному рядку, стовпчику й квадраті 2×2 мають бути цифри від 1 до 4.",
+      play: sudoku
+    },
+    {
+      title: "Питання на засипку",
+      prompt: "Кіра любить Максима?",
+      play: quiz
+    },
+    {
+      title: "Збери наш ланцюжок",
+      prompt: "Три ланки, одна історія. Збери ланцюжок із того, що я згадую з усмішкою.",
+      play: chain
+    },
+    {
+      title: "Сімейна порада",
+      prompt: "Кіро, як ти думаєш, чим треба вирішувати будь-який конфлікт у стосунках?",
+      play: family
+    }
+  ];
+  let levelIndex = 0;
+  let completed = 0;
+  let started = false;
+  let stopObserving = () => {};
+
+  function element(tag, className = "", text = "") {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function button(text, className, action) {
+    const node = element("button", className, text);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+  }
+
+  function focusSection(section, heading) {
+    heading.focus({preventScroll: true});
+    section.scrollIntoView({behavior: "auto", block: "start"});
+  }
+
+  function goToGift() {
+    focusSection(gift, giftReveal.hidden ? giftTitle : revealTitle);
+  }
+
+  function openGift() {
+    form.hidden = true;
+    giftHint.hidden = true;
+    giftLedger.hidden = true;
+    giftCount.textContent = "Замок відкрито";
+    gift.classList.add("is-open");
+    giftReveal.hidden = false;
+    focusSection(gift, revealTitle);
+  }
+
+  function renderLevel() {
+    stopObserving();
+    stopObserving = () => {};
+    const level = levels[levelIndex];
+    title.textContent = level.title;
+    instruction.textContent = level.prompt;
+    levelNumber.textContent = "Завдання " + (levelIndex + 1) + " із " + levels.length;
+    progress.value = completed;
+    board.replaceChildren();
+    ending.replaceChildren();
+    actions.replaceChildren();
+    gameFeedback.textContent = "";
+    level.play();
+    focusSection(briefing, title);
+  }
+
+  function updateDigits() {
+    const total = digitTotals[completed];
+    const visibleDigits = giftCode.slice(0, total);
+    codeLedgers.forEach(ledger => {
+      ledger.querySelectorAll(".collected-digits span").forEach((cell, index) => {
+        cell.textContent = visibleDigits[index] ?? "·";
+        cell.classList.toggle("found", index < total);
+      });
+      const equivalent = visibleDigits ? visibleDigits.split("").join(" ") : "ще немає";
+      ledger.setAttribute("aria-label", "Зібрані цифри: " + equivalent + ". Зібрано " + total + " із 6.");
+    });
+    giftCount.textContent = "Зібрано " + total + " із 6 цифр";
+    if (total === giftCode.length) giftHint.textContent = "Усі шість цифр зібрано. Введи їх у замок.";
+  }
+
+  function showScene() {
+    const scene = scenes[completed - 1];
+    const card = element("aside", "kira-scene");
+    const heading = element("h3", "", scene.name);
+    heading.tabIndex = -1;
+    card.append(heading);
+    if (scene.photo) {
+      const photo = element("img", "scene-photo");
+      photo.src = scene.photo;
+      photo.alt = scene.alt;
+      photo.width = 190;
+      photo.height = 201;
+      card.append(photo);
+    }
+    card.append(element("p", "", scene.line));
+
+    const digits = giftCode.slice(digitTotals[completed - 1], digitTotals[completed]);
+    if (digits) {
+      const reveal = element("div", "digit-reveal",
+        digits.length === 2 ? "Останні цифри" : "Нова цифра");
+      reveal.append(...Array.from(digits, digit => element("strong", "", digit)));
+      card.append(reveal);
+    }
+    ending.append(card);
+    return {card, heading};
+  }
+
+  function finishLevel(messages = []) {
+    if (completed > levelIndex) return;
+    completed = levelIndex + 1;
+    progress.value = completed;
+    gameFeedback.textContent = "";
+    board.querySelectorAll("button, textarea").forEach(control => { control.disabled = true; });
+    ending.append(...messages.map(text => element("p", "", text)));
+    updateDigits();
+    const scene = showScene();
+    const last = completed === levels.length;
+    const next = button(last ? "До подарунка" : "Далі", "primary", () => {
+      if (last) {
+        goToGift();
+      } else {
+        levelIndex += 1;
+        renderLevel();
+      }
+    });
+    actions.replaceChildren(next);
+    focusSection(scene.card, scene.heading);
+  }
+
+  function dragFrom(source, targetSelector, {move, drop, clear}) {
+    let drag;
+    let skipClick = false;
+    source.classList.add("draggable");
+
+    source.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0 || source.disabled) return;
+      skipClick = false;
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+      source.setPointerCapture(event.pointerId);
+    });
+
+    source.addEventListener("pointermove", event => {
+      if (drag?.id !== event.pointerId) return;
+      drag.moved ||= Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 7;
+      if (drag.moved) move(event);
+    });
+
+    function stop(event) {
+      if (drag?.id !== event.pointerId) return;
+      const moved = drag.moved;
+      drag = null;
+      clear();
+      if (!moved) return;
+      skipClick = true;
+      if (event.type === "pointerup") {
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(targetSelector);
+        if (target && board.contains(target)) {
+          drop(target);
+        } else {
+          gameFeedback.textContent = "Дотягни до потрібної картки або вибери пару двома натисканнями.";
+        }
+      }
+    }
+
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => source.addEventListener(type, stop));
+    source.addEventListener("click", event => {
+      if (!skipClick || event.detail === 0) return;
+      skipClick = false;
+      event.stopImmediatePropagation();
+    }, true);
+  }
+
+  function dragCard(source, targetSelector, drop) {
+    let ghost;
+    dragFrom(source, targetSelector, {
+      move(event) {
+        if (!ghost) {
+          ghost = element("div", "drag-ghost", source.textContent);
+          ghost.setAttribute("aria-hidden", "true");
+          document.body.append(ghost);
+        }
+        ghost.style.left = event.clientX + "px";
+        ghost.style.top = event.clientY + "px";
+      },
+      drop,
+      clear() {
+        ghost?.remove();
+        ghost = undefined;
+      }
+    });
+  }
+
+  function matching(data, drawLines) {
+    const playfield = element("div", drawLines ? "match-board" : "match-board puzzle");
+    const left = element("div", "match-column");
+    const right = element("div", "match-column");
+    const solved = new Map();
+    const pairs = [];
+    let selected;
+    let draft;
+    let wireLayer;
+
+    if (drawLines) {
+      const ticket = element("div", "ticket", "Знайдено квиток");
+      ticket.append(element("strong", "", "Пасажирка: Кіра"));
+      board.append(ticket);
+      wireLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      wireLayer.setAttribute("class", "match-wires");
+      wireLayer.setAttribute("aria-hidden", "true");
+    }
+
+    const questions = data.prompts.map((text, index) => {
+      const node = button(text, "token puzzle-target", () => {
+        if (drawLines) choose(node);
+        else if (selected) connect(index, Number(selected.dataset.index));
+        else gameFeedback.textContent = "Спочатку вибери шматочок пазла справа.";
+      });
+      node.dataset.index = index;
+      node.dataset.side = "question";
+      return node;
+    });
+
+    const answers = data.answers.map((text, index) => {
+      const node = button(text, "token puzzle-piece", () => {
+        if (!drawLines) choose(node);
+        else if (selected) connect(Number(selected.dataset.index), index);
+        else gameFeedback.textContent = "Спочатку вибери фразу зліва.";
+      });
+      node.dataset.index = index;
+      node.dataset.side = "answer";
+      if (text === "Париж") {
+        const tower = element("span", "tower");
+        tower.setAttribute("aria-hidden", "true");
+        node.prepend(tower);
+        node.classList.add("paris");
+      }
+      return node;
+    });
+
+    function choose(node) {
+      const picked = selected === node;
+      selected?.setAttribute("aria-pressed", "false");
+      selected = picked ? undefined : node;
+      selected?.setAttribute("aria-pressed", "true");
+      gameFeedback.textContent = "";
+    }
+
+    function connect(question, answer) {
+      if (solved.has(question) || answers[answer].disabled) return;
+      if (data.matches[question] !== answer) {
+        gameFeedback.textContent = drawLines
+          ? "Ці дві картки не зійшлися. Спробуй іншу пару."
+          : "Цей шматочок сюди не пасує. Спробуй іншу фразу.";
+        return;
+      }
+      solved.set(question, answer);
+      selected?.setAttribute("aria-pressed", "false");
+      selected = undefined;
+      const questionCard = questions[question];
+      const answerCard = answers[answer];
+      questionCard.classList.add("matched");
+      answerCard.classList.add("matched");
+      if (!drawLines) {
+        const phrase = questionCard.textContent;
+        questionCard.replaceChildren(element("strong", "", phrase), element("div", "", data.answers[answer]));
+      }
+      questionCard.disabled = true;
+      answerCard.disabled = true;
+      gameFeedback.textContent = "";
+      if (wireLayer) {
+        pairs.push({from: questionCard, to: answerCard});
+        draw();
+      }
+      if (solved.size === data.prompts.length) {
+        finishLevel([drawLines
+          ? "Географію зараховано. Будапешт офіційно визнано країною. ♡"
+          : "Словничок зібрано. БабіДжон, якщо що, досі діє. ♡"]);
+      }
+    }
+
+    function draw() {
+      const bounds = playfield.getBoundingClientRect();
+      wireLayer.replaceChildren();
+      function wire(from, to, isDraft) {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", from.x - bounds.left);
+        line.setAttribute("y1", from.y - bounds.top);
+        line.setAttribute("x2", to.x - bounds.left);
+        line.setAttribute("y2", to.y - bounds.top);
+        if (isDraft) line.setAttribute("class", "draft");
+        wireLayer.append(line);
+      }
+      function edge(card, side) {
+        const rect = card.getBoundingClientRect();
+        return {x: rect[side], y: rect.top + rect.height / 2};
+      }
+      pairs.forEach(pair => wire(edge(pair.from, "right"), edge(pair.to, "left"), false));
+      if (draft) wire(edge(draft.source, "right"), draft, true);
+    }
+
+    left.append(...questions);
+    right.append(...answers);
+    playfield.append(left, right);
+    board.append(playfield);
+    const sources = drawLines ? questions : answers;
+    sources.forEach(node => node.setAttribute("aria-pressed", "false"));
+
+    if (wireLayer) {
+      playfield.append(wireLayer);
+      const observer = new ResizeObserver(draw);
+      observer.observe(playfield);
+      stopObserving = () => observer.disconnect();
+      questions.forEach((source, question) => {
+        dragFrom(source, "[data-side=answer]", {
+          move(event) {
+            draft = {source, x: event.clientX, y: event.clientY};
+            draw();
+          },
+          drop(target) { connect(question, Number(target.dataset.index)); },
+          clear() {
+            draft = undefined;
+            draw();
+          }
+        });
+      });
+    } else {
+      answers.forEach((source, answer) => {
+        dragCard(source, "[data-side=question]", target => connect(Number(target.dataset.index), answer));
+      });
+    }
+  }
+
+  function sudoku() {
+    const clues = [1, 0, 0, 4, 0, 4, 1, 0, 2, 0, 0, 3, 0, 3, 0, 1];
+    const solution = [1, 2, 3, 4, 3, 4, 1, 2, 2, 1, 4, 3, 4, 3, 2, 1];
+    const secretCells = [1, 2, 4, 7, 9, 10];
+    const secret = "ОБІЙМИ";
+    const values = [...clues];
+    const grid = element("div", "sudoku");
+    const keypad = element("div", "keypad");
+    let active = clues.indexOf(0);
+
+    const cells = clues.map((clue, index) => {
+      const label = "Рядок " + (Math.floor(index / 4) + 1) + ", стовпчик " + (index % 4 + 1);
+      const cell = clue
+        ? element("span", "sudoku-cell given", String(clue))
+        : button("", "sudoku-cell", () => select(index));
+      cell.setAttribute("data-cell", index + 1);
+      cell.setAttribute("aria-label", label + (clue ? ": " + clue : ": порожньо"));
+      if (!clue) {
+        cell.setAttribute("aria-pressed", "false");
+        cell.addEventListener("keydown", event => {
+          if (!["1", "2", "3", "4", "Backspace", "Delete"].includes(event.key)) return;
+          event.preventDefault();
+          select(index);
+          enter(Number(event.key) || 0);
+        });
+      }
+      return cell;
+    });
+
+    function select(index) {
+      cells[active].setAttribute("aria-pressed", "false");
+      active = index;
+      cells[active].setAttribute("aria-pressed", "true");
+    }
+
+    function enter(value) {
+      values[active] = value;
+      const cell = cells[active];
+      cell.textContent = value || "";
+      const row = Math.floor(active / 4) + 1;
+      const column = active % 4 + 1;
+      cell.setAttribute("aria-label", "Рядок " + row + ", стовпчик " + column + ": " + (value || "порожньо"));
+      cells.forEach(item => item.classList.remove("conflict"));
+      gameFeedback.textContent = "";
+      const next = values.indexOf(0, active + 1);
+      const blank = next === -1 ? values.indexOf(0) : next;
+      if (value && blank !== -1) select(blank);
+    }
+
+    function check() {
+      if (values.includes(0)) {
+        gameFeedback.textContent = "Заповни всі порожні клітинки.";
+        return;
+      }
+      const wrong = cells.filter((cell, index) => values[index] !== solution[index]);
+      if (wrong.length) {
+        wrong.forEach(cell => cell.classList.add("conflict"));
+        gameFeedback.textContent = "Перевір підсвічені клітинки.";
+        return;
+      }
+      secretCells.forEach((index, step) => {
+        const cell = cells[index];
+        cell.classList.add("revealed");
+        cell.style.setProperty("--reveal-delay", step * 110 + "ms");
+        cell.textContent = secret[step];
+        cell.setAttribute("aria-label", secret[step]);
+      });
+      ending.append(element("p", "cipher-result", secret));
+      finishLevel(["Обійми мене, коли побачиш. А якщо я зараз поруч, то можна вже. ♡"]);
+    }
+
+    grid.append(...cells);
+    keypad.append(...[1, 2, 3, 4].map(value => button(String(value), "number", () => enter(value))));
+    const erase = button("⌫", "number", () => enter(0));
+    erase.setAttribute("aria-label", "Стерти цифру");
+    keypad.append(erase);
+    board.append(grid, keypad);
+    actions.append(button("Перевірити судоку", "secondary", check));
+    select(active);
+  }
+
+  function quiz() {
+    const choices = element("div", "choices");
+    ["Звісно, що так", "Сьогодні ні", "Дуже любить"].forEach(value => {
+      choices.append(button(value, "choice pick-answer", () => {
+        if (value === "Сьогодні ні") {
+          finishLevel(["Так і знав. А я тебе сьогодні люблю. Завтра теж. ♡"]);
+        } else {
+          gameFeedback.textContent = "Мені подобається ця відповідь. Але згадай, що ти зазвичай кажеш. 😉";
+        }
+      }));
+    });
+    board.append(choices);
+  }
+
+  function chain() {
+    const track = element("div", "chain-track");
+    const pool = element("div", "chain-pool");
+    let selected;
+    let placed = 0;
+
+    function link(source, slot) {
+      if (slot !== placed || source.textContent !== chainSolution[placed]) {
+        gameFeedback.textContent = "Ця ланка сюди не пасує. Почни з першого порожнього місця.";
+        return;
+      }
+      selected?.setAttribute("aria-pressed", "false");
+      selected = undefined;
+      source.disabled = true;
+      const target = links[slot];
+      target.textContent = source.textContent;
+      target.classList.add("matched");
+      target.disabled = true;
+      placed += 1;
+      gameFeedback.textContent = "";
+      if (placed === chainSolution.length) finishLevel(chainMemory);
+    }
+
+    const links = chainSolution.map((_, index) => {
+      const node = button("Ланка " + (index + 1), "chain-slot", () => {
+        if (selected) link(selected, index);
+        else gameFeedback.textContent = "Спочатку вибери ланку зі слів унизу.";
+      });
+      node.dataset.slot = index;
+      return node;
+    });
+
+    chainWords.forEach(text => {
+      const node = button(text, "token", () => {
+        const picked = selected === node;
+        selected?.setAttribute("aria-pressed", "false");
+        selected = picked ? undefined : node;
+        selected?.setAttribute("aria-pressed", "true");
+        gameFeedback.textContent = "";
+      });
+      node.setAttribute("aria-pressed", "false");
+      dragCard(node, ".chain-slot", target => link(node, Number(target.dataset.slot)));
+      pool.append(node);
+    });
+
+    track.append(...links);
+    board.append(track, pool);
+  }
+
+  function family() {
+    const answerForm = element("form", "family-form");
+    const answer = element("textarea");
+    answer.setAttribute("aria-label", "Твоя відповідь");
+    answer.placeholder = "Твоя відповідь";
+    const submit = element("button", "primary", "Перевірити");
+    submit.type = "submit";
+    answerForm.append(answer, submit);
+    board.append(answerForm);
+
+    answerForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!answer.value.trim()) {
+        gameFeedback.textContent = "Напиши свою відповідь.";
+        answer.focus();
+        return;
+      }
+      gameFeedback.textContent = "";
+      const joke = element("div");
+      joke.setAttribute("aria-live", "polite");
+      joke.append(element("p", "family-cross", "✗ Неправильно."), element("p", "", "Правильна відповідь за версією Максима…"));
+      board.replaceChildren(joke);
+      window.setTimeout(() => {
+        joke.append(element("p", "sparring", "СІМЕЙНИМ СПАРИНГОМ"));
+        if (sparringVideo) {
+          const video = element("video");
+          video.src = sparringVideo;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.hidden = true;
+          ending.append(button("Подивитися доказ", "secondary", () => {
+            video.hidden = false;
+            video.play().catch(() => {});
+          }), video);
+        }
+        finishLevel();
+      }, reducedMotion.matches ? 0 : 650);
+    });
+  }
+
+  start.addEventListener("click", () => {
+    briefing.hidden = false;
+    start.setAttribute("aria-expanded", "true");
+    if (started) {
+      focusSection(briefing, title);
+    } else {
+      started = true;
+      renderLevel();
+    }
+  });
+
+  code.addEventListener("input", () => {
+    const digits = code.value.replace(/[^0-9]/g, "").slice(0, slots.length);
+    if (digits !== code.value) code.value = digits;
+    slots.forEach((slot, index) => { slot.textContent = digits[index] ?? "·"; });
+    lockFeedback.textContent = "";
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (code.value.length < slots.length) {
+      lockFeedback.textContent = "Для замка потрібні всі шість цифр.";
+    } else if (completed < levels.length) {
+      lockFeedback.textContent = "Зла Кіра ще тримає код при собі. Спочатку — випробування.";
+    } else if (code.value !== giftCode) {
+      lockFeedback.textContent = "Цифри не зійшлися. Звір їх із кодом над замком.";
+    } else {
+      openGift();
+    }
+  });
+
+  updateDigits();
+</script>
+</body>
+</html>
