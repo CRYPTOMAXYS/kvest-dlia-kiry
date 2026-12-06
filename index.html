@@ -591,6 +591,19 @@
     .gift-reveal { animation: none; }
     .gift.is-open .gift-lid, .gift.is-open .bow { transition: none; }
   }
+
+  .guard blockquote p + p {margin-top: 9px}
+  .match-board:not(.puzzle) .match-column {gap: 17px}
+  .match-board:not(.puzzle) .match-column:first-child {padding: 20px 4px 0 0}
+  .match-board:not(.puzzle) .token {transform:rotate(-3deg)}
+  .match-board:not(.puzzle) .token:nth-child(even) {transform:rotate(3deg)}
+  .match-board:not(.puzzle) .match-column:last-of-type {padding: 0 4px 0 0}
+  .chain-track {gap: 10px; padding-block: 13px}
+  .chain-slot {min-height: 55px; border: 4px double #f7bc84; border-radius: 100px; box-shadow: inset 0 0 6px #f7bc8460}
+  .chain-slot:not(:last-child)::after {top: 36%; left: calc(100% - 1px); width: 18px; height: 11px; border: 2px solid #f7bc84; border-radius: 100px; z-index: 1; background: #482241}
+  .chain-pool {gap: 14px 10px}
+  .chain-pool .token:nth-child(odd) {transform:rotate(-3deg)}
+  .chain-pool .token:nth-child(even) {transform:rotate(3deg)}
 </style>
 </head>
 <body>
@@ -611,7 +624,8 @@
         <figcaption>Зла Кіра</figcaption>
       </figure>
       <blockquote>
-        Так, подарунок є. Так, я знаю код.<br><strong>Ні, я тобі його просто так не скажу.</strong>
+        <p>Зла Кіра не хоче сказати код від подарунка.</p>
+        <p><strong>Кіра:</strong> «У мене поганий настрій. Фіг ти отримаєш подарунок».</p>
       </blockquote>
       <button class="primary" id="start" type="button" aria-controls="briefing" aria-expanded="false">Пройти випробування</button>
     </div>
@@ -686,7 +700,7 @@
   const giftReveal = document.querySelector("#gift-reveal");
   const revealTitle = document.querySelector("#reveal-title");
   // Replace this preview combination with the final code as a six-character string.
-  const giftCode = "072634";
+  const giftCode = "060606";
   const digitTotals = [0, 0, 1, 2, 3, 4, 6];
   const scenes = [
     {
@@ -770,7 +784,7 @@
     },
     {
       title: "Збери наш ланцюжок",
-      prompt: "Три ланки, одна історія. Збери ланцюжок із того, що я згадую з усмішкою.",
+      prompt: "Як зробити стосунки щасливими й довгими? Збери ланцюжок із трьох ланок.",
       play: chain
     },
     {
